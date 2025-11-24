@@ -1,27 +1,37 @@
 # NHS-Tracking-System
-# NHS Instrument Tracking System
-This folder documents the small but meaningful system I built while working in the NHS
-decontamination unit. It started with a simple observation: instruments were regularly going
-missing, recorded incorrectly, or returning with extra pieces.
+"""
+tracking_logic_demo.py
 
-No one told me to build a system. I just wanted to make things easier for the team.
+A simple, human-readable demo script to show the flagging logic used in the NHS instrument tracking system.
+This is intentionally simple and written in a straightforward, human style.
+"""
 
-## Why I Built It
-I noticed stress, confusion, and inefficiencies around tracking instruments. A small error
-could slow down a whole theatre list. I believed technology could help.
+import pandas as pd
+from pathlib import Path
 
-## What I built
-- A simple instrument tracking logic
-- A workflow to capture missing/wrong/extra instruments
-- A system that flags discrepancies early
-- A way to reduce human error and improve accuracy
+DATA = Path(__file__).resolve().parent.parent / "nhs-tracking-system" / "sample_data" / "sample_instrument_log.csv"
 
-## What You'll Find Here
-- Sample logic (no real patient data)
-- A mocked-up Excel file similar to what I created
-- A small Python script showing the same logic programmatically
-- A dashboard-style mock image
+def load_data(path=DATA):
+    return pd.read_csv(path)
 
-## Lessons Learned
-Innovation doesn’t require permission.
-Just the courage to start.
+def flag_discrepancies(df):
+    # Basic rule: if actual_qty != expected_qty flag as discrepancy
+    df['discrepancy'] = df.apply(lambda r: r['actual_qty'] - r['expected_qty'], axis=1)
+    df['status'] = df['discrepancy'].apply(lambda d: 'OK' if d==0 else ('MISSING' if d<0 else 'EXTRA'))
+    return df
+
+def summary(df):
+    s = df.groupby('status').size().to_dict()
+    return s
+
+def main():
+    df = load_data()
+    df2 = flag_discrepancies(df)
+    print("\nInstrument discrepancies (sample):\n")
+    print(df2[['date','theatre','instrument_id','expected_qty','actual_qty','status']])
+    print("\nSummary:\n", summary(df2))
+
+if __name__ == '__main__':
+    main()
+
+
