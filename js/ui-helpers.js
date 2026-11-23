@@ -8,8 +8,9 @@
  * @returns {string} HTML severity badge
  */
 function sevBadge(sev) {
-  const s = SEV[sev] || SEV.info;
-  return `<span class="sev sev-${sev}">${s.label}</span>`;
+  const key = SEV[sev] ? sev : 'info';
+  const s = SEV[key];
+  return `<span class="sev sev-${key}">${escapeHtml(s.label)}</span>`;
 }
 
 /**
@@ -49,4 +50,19 @@ function createGraphLegend() {
   `
     )
     .join('');
+}
+
+/**
+ * Escape text for safe insertion into HTML.
+ * Use this on every value that comes from outside the page (AI output, API data).
+ * @param {unknown} value
+ * @returns {string}
+ */
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }

@@ -1,5 +1,6 @@
 /**
- * Data definitions for Sentinel AI dashboard
+ * DEMO DATA. Every person, account, threat, score and timestamp in this file is
+ * invented for illustration. None of it comes from a real scan.
  */
 
 const THREATS = [
