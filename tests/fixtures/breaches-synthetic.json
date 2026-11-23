@@ -1,0 +1,24 @@
+[
+  {
+    "Name": "ExampleForum",
+    "Title": "Example Forum",
+    "Domain": "exampleforum.test",
+    "BreachDate": "2019-03-14",
+    "AddedDate": "2019-04-02T10:00:00Z",
+    "PwnCount": 1200000,
+    "DataClasses": ["Email addresses", "Passwords"],
+    "IsVerified": true,
+    "Description": "<p>Synthetic fixture. A <strong>made-up</strong> breach used only for tests.</p>"
+  },
+  {
+    "Name": "ShopDemo",
+    "Title": "Shop Demo",
+    "Domain": "shopdemo.test",
+    "BreachDate": "2021-11-02",
+    "AddedDate": "2021-12-01T09:30:00Z",
+    "PwnCount": null,
+    "DataClasses": ["Names"],
+    "IsVerified": false,
+    "Description": "Synthetic fixture entry with &amp; entities."
+  }
+]

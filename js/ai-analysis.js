@@ -1,43 +1,37 @@
 /**
- * AI Analysis tab functionality
+ * AI Analysis tab.
+ * Sends the user's text to our own server (/api/analyze). The server holds the
+ * API key and calls the AI service. All output is escaped before display.
  */
 
 const aiInput = document.getElementById('ai-input');
 const runBtn = document.getElementById('run-btn');
 
-/**
- * Input listener to enable/disable run button
- */
 aiInput.addEventListener('input', () => {
   const hasText = aiInput.value.trim().length > 0;
   runBtn.className = hasText ? 'ready' : 'disabled';
 });
 
-/**
- * Build and render AI examples
- */
+/** Build example buttons. Examples are fixed strings in data.js, but are still escaped. */
 function buildAIExamples() {
   const el = document.getElementById('ai-examples');
   el.innerHTML = AI_EXAMPLES.map(
-    (ex, i) => `<button class="example-btn" onclick="setExample(${i})">Example ${i + 1}</button>`
+    (_, i) => `<button class="example-btn" data-example="${i}">Example ${i + 1}</button>`
   ).join('');
+  el.querySelectorAll('[data-example]').forEach((btn) =>
+    btn.addEventListener('click', () => setExample(Number(btn.dataset.example)))
+  );
 }
 
-/**
- * Set example input
- * @param {number} i - Example index
- */
+/** @param {number} i */
 function setExample(i) {
   aiInput.value = AI_EXAMPLES[i];
   runBtn.className = 'ready';
 }
 
-/**
- * Run AI analysis
- */
+/** Run the analysis through the server endpoint. */
 async function runAnalysis() {
   if (runBtn.className === 'disabled') return;
-
   const q = aiInput.value.trim();
   if (!q) return;
 
@@ -53,46 +47,16 @@ async function runAnalysis() {
   runBtn.className = 'disabled';
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [
-          {
-            role: 'user',
-            content: `You are Sentinel AI, a digital identity and privacy intelligence analyst. A user has described their digital presence or a privacy concern below.
-
-Perform a structured security and privacy risk assessment. Return ONLY valid JSON — no markdown fences, no explanation, just the raw object.
-
-User input: "${q}"
-
-Return this exact schema:
-{
-  "riskLevel": "low"|"medium"|"high"|"critical",
-  "riskScore": <integer 0-100>,
-  "summary": "<2-3 sentence executive summary>",
-  "threats": [
-    { "type": "<threat category>", "description": "<1 sentence>", "severity": "low"|"medium"|"high"|"critical" }
-  ],
-  "recommendations": [
-    { "action": "<action title>", "priority": "immediate"|"soon"|"eventually", "description": "<1 sentence why>" }
-  ],
-  "exposureCategories": ["<category1>", "<category2>"]
-}`,
-          },
-        ],
-      }),
+      body: JSON.stringify({ input: q }),
     });
-
     const data = await res.json();
-    const text = (data.content || []).map((b) => b.text || '').join('');
-    const clean = text.replace(/```json|```/g, '').trim();
-    const result = JSON.parse(clean);
-    renderAIResult(result);
+    if (!res.ok) throw new Error(data.error || 'analysis failed');
+    renderAIResult(data);
   } catch (e) {
-    errEl.textContent = 'Analysis failed. Please check your input and try again.';
+    errEl.textContent = `Analysis failed: ${e.message}`;
     errEl.style.display = 'block';
   } finally {
     loading.style.display = 'none';
@@ -101,67 +65,66 @@ Return this exact schema:
   }
 }
 
+const PRIORITY_COLOURS = { immediate: '#f87171', soon: '#fbbf24', eventually: '#34d399' };
+
 /**
- * Render AI analysis result
- * @param {object} r - Result data
+ * Render an analysis result. Every value is escaped; numbers are clamped.
+ * @param {object} r - validated result from the server
  */
 function renderAIResult(r) {
   const resultEl = document.getElementById('ai-result');
-  const s = SEV[r.riskLevel] || SEV.info;
-  const pc = (p) => (p === 'immediate' ? '#f87171' : p === 'soon' ? '#fbbf24' : '#34d399');
+  const level = SEV[r.riskLevel] ? r.riskLevel : 'info';
+  const s = SEV[level];
+  const score = Math.min(100, Math.max(0, Math.round(Number(r.riskScore) || 0)));
+
+  const exposure = (r.exposureCategories || [])
+    .map((c) => `<span class="ai-tag">${escapeHtml(c)}</span>`)
+    .join('');
+
+  const threats = (r.threats || [])
+    .map(
+      (t) => `<div class="ai-threat-row">
+        ${sevBadge(t.severity)}
+        <div><div class="ai-threat-type">${escapeHtml(t.type)}</div><div class="ai-threat-desc">${escapeHtml(t.description)}</div></div>
+      </div>`
+    )
+    .join('');
+
+  const recs = (r.recommendations || [])
+    .map((rec) => {
+      const colour = PRIORITY_COLOURS[rec.priority] || '#94a3b8';
+      return `<div class="ai-rec-row">
+        <span class="ai-rec-priority" style="background: ${colour}18; border: 1px solid ${colour}40; color: ${colour}">${escapeHtml(rec.priority)}</span>
+        <div><div class="ai-rec-action">${escapeHtml(rec.action)}</div><div class="ai-rec-desc">${escapeHtml(rec.description)}</div></div>
+      </div>`;
+    })
+    .join('');
 
   resultEl.innerHTML = `
     <div class="metrics-grid metrics-2">
       <div class="metric-card" style="border-top: 2px solid ${s.color}">
         <div class="metric-label">Risk Level</div>
-        <div class="metric-value" style="color: ${s.color}">${r.riskLevel.toUpperCase()}</div>
-        <div class="metric-sub">Score: ${r.riskScore}/100</div>
-        <div class="scan-bar-bg" style="margin-top: 8px"><div class="scan-bar-fill" style="width: ${r.riskScore}%; background: ${s.color}"></div></div>
+        <div class="metric-value" style="color: ${s.color}">${escapeHtml(level.toUpperCase())}</div>
+        <div class="metric-sub">Score: ${score}/100</div>
+        <div class="scan-bar-bg" style="margin-top: 8px"><div class="scan-bar-fill" style="width: ${score}%; background: ${s.color}"></div></div>
       </div>
       <div class="card" style="padding: 14px">
         <div class="card-title" style="margin-bottom: 8px">Exposure Areas</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px">${(r.exposureCategories || [])
-          .map((c) => `<span class="ai-tag">${c}</span>`)
-          .join('')}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">${exposure}</div>
       </div>
     </div>
     <div class="card">
       <div class="card-title">Executive Summary</div>
-      <div style="font-size: 13px; color: #94a3b8; line-height: 1.7">${r.summary}</div>
+      <div style="font-size: 13px; color: #94a3b8; line-height: 1.7">${escapeHtml(r.summary)}</div>
     </div>
-    ${r.threats && r.threats.length
-      ? `<div class="card">
-      <div class="card-title">Identified Threats</div>
-      ${r.threats
-        .map(
-          (t) => `<div class="ai-threat-row">
-        ${sevBadge(t.severity)}
-        <div><div class="ai-threat-type">${t.type}</div><div class="ai-threat-desc">${t.description}</div></div>
-      </div>`
-        )
-        .join('')}
-    </div>`
-      : ''}
-    ${r.recommendations && r.recommendations.length
-      ? `<div class="card">
-      <div class="card-title">Recommendations</div>
-      ${r.recommendations
-        .map(
-          (rec) => `<div class="ai-rec-row">
-        <span class="ai-rec-priority" style="background: ${pc(rec.priority)}18; border: 1px solid ${pc(
-            rec.priority
-          )}40; color: ${pc(rec.priority)}">${rec.priority}</span>
-        <div><div class="ai-rec-action">${rec.action}</div><div class="ai-rec-desc">${rec.description}</div></div>
-      </div>`
-        )
-        .join('')}
-    </div>`
-      : ''}
+    ${threats ? `<div class="card"><div class="card-title">Identified Threats</div>${threats}</div>` : ''}
+    ${recs ? `<div class="card"><div class="card-title">Recommendations</div>${recs}</div>` : ''}
+    <div class="card" style="font-size: 11px; color: #64748b">
+      AI-generated analysis. It is not a verified security assessment.
+    </div>
   `;
   resultEl.style.display = 'flex';
 }
 
-// Initialize on load
-window.addEventListener('DOMContentLoaded', () => {
-  buildAIExamples();
-});
+window.addEventListener('DOMContentLoaded', buildAIExamples);
+runBtn.addEventListener('click', runAnalysis);

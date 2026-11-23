@@ -15,18 +15,22 @@
       <div class="sublogo">AI DIGITAL IDENTITY INTELLIGENCE</div>
       <div id="alert-ticker"></div>
       <div class="live-group">
-        <div class="live-dot"></div>
-        <span class="live-label">LIVE MONITORING</span>
+        <span class="live-label">DEMO DATA</span>
       </div>
+    </div>
+
+    <!-- Demo notice -->
+    <div id="demo-notice" role="note" style="padding: 8px 16px; font-size: 12px; background: #1e293b; color: #fbbf24; border-bottom: 1px solid #334155">
+      Demonstration only. The people, accounts, threats and scan figures on this page are invented for illustration. Nothing here is a live scan of any person.
     </div>
 
     <!-- Identity Banner -->
     <div id="banner">
-      <div class="avatar">AC</div>
+      <div class="avatar" aria-hidden="true">EX</div>
       <div>
-        <div style="font-size: 14px; font-weight: 500; color: #f0f6ff">Alex Chen</div>
+        <div style="font-size: 14px; font-weight: 500; color: #f0f6ff">Example profile (fictional)</div>
         <div style="font-size: 10px; color: #4b6080; font-family: 'IBM Plex Mono', monospace; margin-top: 2px">
-          Last scan: 12 min ago · 847 sources · 8 platforms
+          Sample figures · not a live scan
         </div>
       </div>
       <div class="banner-stats">
@@ -123,6 +127,11 @@
         <div class="card-title">Image Intelligence</div>
         <div class="img-intel-grid" id="img-intel"></div>
       </div>
+      <div class="card">
+        <div class="card-title">Public Breach Catalogue (live)</div>
+        <div id="breach-status" style="font-size: 12px; color: #94a3b8">Loading...</div>
+        <div id="breach-list"></div>
+      </div>
     </div>
 
     <!-- AI ANALYSIS TAB -->
@@ -135,7 +144,7 @@
         <textarea id="ai-input" placeholder="e.g. I use the same email and username across 10 platforms and my LinkedIn shows my home city..."></textarea>
         <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px">
           <div class="ai-examples" id="ai-examples"></div>
-          <button id="run-btn" class="disabled" onclick="runAnalysis()">Run AI Analysis →</button>
+          <button id="run-btn" class="disabled">Run AI Analysis →</button>
         </div>
       </div>
       <div id="ai-loading">⟳ Sentinel AI is analysing your digital risk profile...</div>
@@ -146,6 +155,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/ui-helpers.js"></script>
+  <script src="js/accessibility.js"></script>
   <script src="js/tabs.js"></script>
   <script src="js/ticker.js"></script>
   <script src="js/graph.js"></script>
@@ -153,6 +163,7 @@
   <script src="js/threats.js"></script>
   <script src="js/reputation.js"></script>
   <script src="js/footprint.js"></script>
+  <script src="js/breaches-panel.js"></script>
   <script src="js/ai-analysis.js"></script>
 </body>
 </html>
