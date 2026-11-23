@@ -16,11 +16,11 @@ server functions: an AI risk analysis endpoint and a public breach-catalogue end
 | `/api/breaches` | Fetches the public Have I Been Pwned breach catalogue, cached for an hour, with source, attribution and timestamps |
 | Unit tests | `npm test`, 21 tests, no network needed |
 
-### Not connected
+### Removed
 
-- `js/export.js`, `js/notifications.js`, `js/storage.js`, `js/search-filter.js` and `js/theme.js` are
-  not loaded by `index.html`. Their elements or buttons are missing, so they would fail or do nothing.
-  Connect them or delete them before relying on them.
+- `js/export.js`, `js/notifications.js`, `js/storage.js`, `js/search-filter.js` and `js/theme.js` were
+  never loaded, and their page elements did not exist. They were removed on this branch. They remain
+  in git history if they are needed later.
 - The dashboard does not yet display `/api/breaches` results. The endpoint exists and is tested.
 
 ## Running locally
