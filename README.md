@@ -13,7 +13,7 @@ server functions: an AI risk analysis endpoint and a public breach-catalogue end
 | Dashboard tabs (overview, threats, reputation, footprint) | Show demo data only |
 | AI Analysis tab | Calls `/api/analyze`, which calls the AI service with a server-side key |
 | `/api/analyze` | Validates input, asks the model for JSON, checks the reply, returns cleaned output |
-| `/api/breaches` | Fetches the public Have I Been Pwned breach catalogue, cached for an hour, with source, attribution and timestamps |
+| `/api/breaches` | Fetches the public Have I Been Pwned breach catalogue, cached for an hour, with source, attribution and timestamps. Shown in the Footprint tab. |
 | Unit tests | `npm test`, 21 tests, no network needed |
 
 ### Removed
@@ -21,7 +21,6 @@ server functions: an AI risk analysis endpoint and a public breach-catalogue end
 - `js/export.js`, `js/notifications.js`, `js/storage.js`, `js/search-filter.js` and `js/theme.js` were
   never loaded, and their page elements did not exist. They were removed on this branch. They remain
   in git history if they are needed later.
-- The dashboard does not yet display `/api/breaches` results. The endpoint exists and is tested.
 
 ## Running locally
 
