@@ -1,4 +1,5 @@
 {
+  "root": true,
   "env": {
     "browser": true,
     "es2021": true
@@ -7,48 +8,59 @@
     "eslint:recommended"
   ],
   "parserOptions": {
-    "ecmaVersion": 2021,
-    "sourceType": "module"
+    "ecmaVersion": 2022,
+    "sourceType": "script"
+  },
+  "globals": {
+    "SEV": "readonly",
+    "AI_EXAMPLES": "readonly",
+    "THREATS": "readonly",
+    "PLATFORMS": "readonly",
+    "REP_DATA": "readonly",
+    "LIVE_ALERTS": "readonly",
+    "TIMELINE": "readonly",
+    "RECS": "readonly",
+    "SCAN_BARS": "readonly",
+    "GRAPH_NODES": "readonly",
+    "REP_PLATFORMS": "readonly",
+    "OVERVIEW_METRICS": "readonly",
+    "THREAT_METRICS": "readonly",
+    "REPUTATION_METRICS": "readonly",
+    "FOOTPRINT_METRICS": "readonly",
+    "IMG_INTEL": "readonly",
+    "switchTab": "readonly"
   },
   "rules": {
-    "indent": [
-      "error",
-      2
-    ],
-    "linebreak-style": [
-      "error",
-      "unix"
-    ],
-    "quotes": [
-      "error",
-      "single",
-      {
-        "avoidEscape": true
-      }
-    ],
-    "semi": [
-      "error",
-      "always"
-    ],
     "no-unused-vars": [
       "warn",
       {
-        "argsIgnorePattern": "^_"
+        "args": "none"
       }
-    ],
-    "no-console": [
-      "warn",
-      {
-        "allow": [
-          "warn",
-          "error"
-        ]
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "js/ai-analysis.js"
+      ],
+      "globals": {
+        "escapeHtml": "readonly",
+        "sevBadge": "readonly"
       }
-    ],
-    "eqeqeq": [
-      "error",
-      "always"
-    ],
-    "prefer-const": "error"
-  }
+    },
+    {
+      "files": [
+        "api/**/*.js",
+        "lib/**/*.js",
+        "tests/**/*.js"
+      ],
+      "env": {
+        "node": true,
+        "browser": false
+      },
+      "parserOptions": {
+        "sourceType": "module"
+      }
+    }
+  ]
 }

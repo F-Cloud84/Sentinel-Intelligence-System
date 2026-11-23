@@ -13,13 +13,13 @@ vm.createContext(sandbox);
 vm.runInContext(src, sandbox);
 
 test('escapeHtml neutralises tags and quotes', () => {
-  const out = sandbox.escapeHtml(`<img src=x onerror="alert(1)">`);
+  const out = sandbox.escapeHtml('<img src=x onerror="alert(1)">');
   assert.equal(out, '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
   assert.ok(!out.includes('<'));
 });
 
 test('escapeHtml escapes ampersands and single quotes', () => {
-  assert.equal(sandbox.escapeHtml(`Tom & 'Jerry'`), 'Tom &amp; &#39;Jerry&#39;');
+  assert.equal(sandbox.escapeHtml('Tom & \'Jerry\''), 'Tom &amp; &#39;Jerry&#39;');
 });
 
 test('sevBadge falls back to info for unknown severities and escapes the class', () => {
