@@ -41,6 +41,14 @@
   "overrides": [
     {
       "files": [
+        "js/breaches-panel.js"
+      ],
+      "globals": {
+        "escapeHtml": "readonly"
+      }
+    },
+    {
+      "files": [
         "js/ai-analysis.js"
       ],
       "globals": {
