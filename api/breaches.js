@@ -21,7 +21,7 @@ export async function getBreaches({ fetchImpl = fetch, now = () => new Date(), u
 
   try {
     const res = await fetchImpl(BREACHES_URL, {
-      headers: { 'user-agent': 'sentinel-demo (educational dashboard)' },
+      headers: { 'user-agent': 'sentinelprotect-demo (educational dashboard)' },
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
     if (!res.ok) throw Object.assign(new Error('upstream error'), { status: 502 });

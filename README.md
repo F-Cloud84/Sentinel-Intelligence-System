@@ -1,4 +1,4 @@
-# Sentinel: AI Digital Identity Intelligence (demo)
+# SentinelProtect: AI Digital Identity Intelligence (demo)
 
 A dashboard that shows how an identity-risk tool could present findings, plus two
 server functions: an AI risk analysis endpoint and a public breach-catalogue endpoint.
