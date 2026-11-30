@@ -923,7 +923,9 @@ textarea {
   background: rgba(163, 150, 199, 0.14);
 }
 
-#run-btn {
+#run-btn,
+#risk-score,
+#risk-explain {
   margin-left: auto;
   font-size: 13px;
   padding: 8px 20px;
@@ -935,12 +937,16 @@ textarea {
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
-#run-btn.ready {
+#run-btn.ready,
+#risk-score.ready,
+#risk-explain.ready {
   background: linear-gradient(135deg, rgba(163, 150, 199, 0.28), rgba(127, 168, 196, 0.22));
   color: var(--text);
 }
 
-#run-btn.disabled {
+#run-btn.disabled,
+#risk-score.disabled,
+#risk-explain.disabled {
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-3);
   border-color: var(--border);
@@ -1175,3 +1181,16 @@ textarea {
 }
 
 .redaction-note { font-size: 12px; color: #94a3b8; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
+
+.risk-form { display: flex; flex-direction: column; gap: 12px; }
+.risk-question { border: 1px solid #1e293b; border-radius: 8px; padding: 10px 12px; }
+.risk-question legend { font-size: 13px; color: #cbd5e1; padding: 0 4px; }
+.risk-option { display: inline-flex; align-items: center; gap: 4px; margin-right: 14px; font-size: 12px; color: #94a3b8; }
+.risk-error { color: #f87171; font-size: 12px; margin-top: 10px; }
+.risk-result { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #cbd5e1; }
+.risk-meta { font-size: 11px; color: #64748b; }
+.risk-findings { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.risk-findings li span { color: #94a3b8; }
+
+#risk-explain { margin-top: 12px; }
+#risk-explain-card .consent { margin-bottom: 4px; }
