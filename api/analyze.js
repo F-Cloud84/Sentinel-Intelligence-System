@@ -15,6 +15,7 @@ import {
 } from '../lib/analysis.js';
 import { checkRateLimit, clientIp, PER_IP_WINDOW_S } from '../lib/ratelimit.js';
 import { redactIdentifiers, totalRemoved } from '../lib/redact.js';
+import { auditEvent } from '../lib/audit.js';
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514';
 /** Give up on the upstream model after this long, so the page never hangs. */
@@ -69,18 +70,26 @@ export async function analyse(input, { apiKey, fetchImpl = fetch }) {
 }
 
 export default async function handler(req, res) {
+  const started = Date.now();
+  // Responses contain analysis of what the user typed. Never cache them.
+  res.setHeader('Cache-Control', 'no-store');
+  const done = (status, body, outcome, removedTotal) => {
+    auditEvent('analyse', { outcome, status, durationMs: Date.now() - started, removedTotal });
+    return res.status(status).json(body);
+  };
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'method not allowed' });
+    return done(405, { error: 'method not allowed' }, 'method_not_allowed');
   }
   // No key means AI is switched off for this deployment. Say so plainly, and make no calls.
   if (!process.env.ANTHROPIC_API_KEY) {
-    return res.status(503).json({ error: 'AI analysis is not turned on for this test version yet.' });
+    return done(503, { error: 'AI analysis is not turned on for this test version yet.' }, 'not_configured');
   }
 
   // Refuse before any model call or rate-limit lookup unless the user has consented.
   if (!hasConsent(req.body)) {
-    return res.status(400).json({ error: 'Please confirm you agree to the text being sent for analysis.' });
+    return done(400, { error: 'Please confirm you agree to the text being sent for analysis.' }, 'no_consent');
   }
 
   // Check the limit before any model call, so refused requests cost nothing.
@@ -92,17 +101,24 @@ export default async function handler(req, res) {
       unavailable: 'Analysis is temporarily unavailable. Please try again later.',
     };
     if (limit.reason === 'visitor') res.setHeader('Retry-After', String(PER_IP_WINDOW_S));
-    return res.status(limit.reason === 'unavailable' ? 503 : 429).json({ error: messages[limit.reason] });
+    const status = limit.reason === 'unavailable' ? 503 : 429;
+    return done(status, { error: messages[limit.reason] }, `limited_${limit.reason}`);
   }
 
   try {
     const result = await analyse(req.body?.input, { apiKey: process.env.ANTHROPIC_API_KEY });
-    return res.status(200).json({ ...result, meta: { model: MODEL, generatedAt: new Date().toISOString(), note: 'AI-generated; not a verified security assessment.' } });
+    const { removed, ...analysis } = result;
+    return done(
+      200,
+      { ...analysis, removed, meta: { model: MODEL, generatedAt: new Date().toISOString(), note: 'AI-generated; not a verified security assessment.' } },
+      'ok',
+      removed?.total
+    );
   } catch (err) {
     const status = err.status || 400;
     // 502 messages are all written in this code (timeouts, truncation, bad output),
     // so they are safe to show. Other 5xx errors stay generic.
     const message = status >= 500 && status !== 502 ? 'analysis unavailable' : err.message;
-    return res.status(status).json({ error: message });
+    return done(status, { error: message }, status >= 500 ? 'upstream_error' : 'invalid_input');
   }
 }
