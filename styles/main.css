@@ -1194,3 +1194,199 @@ textarea {
 
 #risk-explain { margin-top: 12px; }
 #risk-explain-card .consent { margin-bottom: 4px; }
+
+/* ════════════════════════════════════════════════════
+   COMMAND CENTER THEME
+   Visual layer only: darker surfaces, solid active nav,
+   headline tiles. Layout and behaviour are unchanged.
+   ════════════════════════════════════════════════════ */
+
+#header {
+  background: #0b1118;
+  padding: 14px 24px;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.logo::before {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  border-radius: 6px;
+}
+
+.live-label {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.demo-notice {
+  background: rgba(59, 130, 246, 0.06);
+  color: #bfdbfe;
+  border-bottom-color: rgba(96, 165, 250, 0.16);
+}
+
+#tabnav {
+  padding-top: 16px;
+  gap: 4px;
+}
+
+.tab-btn {
+  border-radius: 8px;
+  color: #8b9bb0;
+  padding: 8px 14px;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -10px rgba(37, 99, 235, 0.9);
+}
+
+.tab-badge {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.card,
+.metric-card {
+  background: #111923;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.card-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.card-title::before {
+  background: #60a5fa;
+  opacity: 1;
+}
+
+.metric-card {
+  position: relative;
+  padding: 16px 18px;
+}
+
+.metric-card::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+}
+
+.metric-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8b9bb0;
+}
+
+.metric-value {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.metric-sub {
+  font-size: 12px;
+  color: #8b9bb0;
+}
+
+#banner {
+  background: #0f161f;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.banner-stat {
+  background: #111923;
+  border-color: rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+}
+
+/* Command-center panels (demo data) */
+.cc-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cc-row + .card,
+.overview-main + .cc-row + .card { margin-top: 12px; }
+.demo-tag {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.analyst-note {
+  font-size: 13px;
+  color: var(--text-2);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.analyst-note p { margin-top: 6px; color: var(--text); }
+.analyst-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+.platform-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.platform-table th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-3);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.platform-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.platform-table tr:last-child td { border-bottom: none; }
+.pt-muted { color: var(--text-2); }
+.pt-num { font-variant-numeric: tabular-nums; }
+.pt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
+  vertical-align: middle;
+}
+@media (max-width: 768px) {
+  .cc-row { grid-template-columns: 1fr; }
+}
