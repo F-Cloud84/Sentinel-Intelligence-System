@@ -70,6 +70,11 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'method not allowed' });
   }
+  // No key means AI is switched off for this deployment. Say so plainly, and make no calls.
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return res.status(503).json({ error: 'AI analysis is not turned on for this test version yet.' });
+  }
+
   // Check the limit before any model call, so refused requests cost nothing.
   const limit = await checkRateLimit({ ip: clientIp(req) });
   if (!limit.allowed) {
