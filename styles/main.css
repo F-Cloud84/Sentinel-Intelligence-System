@@ -1194,3 +1194,129 @@ textarea {
 
 #risk-explain { margin-top: 12px; }
 #risk-explain-card .consent { margin-bottom: 4px; }
+
+/* ════════════════════════════════════════════════════
+   COMMAND CENTER THEME
+   Visual layer only: darker surfaces, solid active nav,
+   headline tiles. Layout and behaviour are unchanged.
+   ════════════════════════════════════════════════════ */
+
+#header {
+  background: #0b1118;
+  padding: 14px 24px;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.logo::before {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  border-radius: 6px;
+}
+
+.live-label {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.demo-notice {
+  background: rgba(59, 130, 246, 0.06);
+  color: #bfdbfe;
+  border-bottom-color: rgba(96, 165, 250, 0.16);
+}
+
+#tabnav {
+  padding-top: 16px;
+  gap: 4px;
+}
+
+.tab-btn {
+  border-radius: 8px;
+  color: #8b9bb0;
+  padding: 8px 14px;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -10px rgba(37, 99, 235, 0.9);
+}
+
+.tab-badge {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.card,
+.metric-card {
+  background: #111923;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.card-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.card-title::before {
+  background: #60a5fa;
+  opacity: 1;
+}
+
+.metric-card {
+  position: relative;
+  padding: 16px 18px;
+}
+
+.metric-card::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+}
+
+.metric-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8b9bb0;
+}
+
+.metric-value {
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.metric-sub {
+  font-size: 12px;
+  color: #8b9bb0;
+}
+
+#banner {
+  background: #0f161f;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.banner-stat {
+  background: #111923;
+  border-color: rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+}
