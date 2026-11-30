@@ -34,7 +34,9 @@
     "buildGraph": "readonly",
     "createGraphLegend": "readonly",
     "drawRepChart": "readonly",
-    "escapeHtml": "readonly"
+    "escapeHtml": "readonly",
+    "buildPredictive": "readonly",
+    "buildTopography": "readonly"
   },
   "rules": {
     "no-unused-vars": [
