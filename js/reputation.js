@@ -111,7 +111,7 @@ function drawRepChart() {
 
   // X labels
   ctx.fillStyle = '#4b6080';
-  ctx.font = "10px 'IBM Plex Mono',monospace";
+  ctx.font = "10px 'JetBrains Mono',monospace";
   ctx.textAlign = 'center';
   months.forEach((m, i) => ctx.fillText(m, xOf(i), H - 6));
 
