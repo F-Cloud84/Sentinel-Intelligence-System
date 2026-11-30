@@ -1,3 +1,4 @@
+/* exported showLatestRisk */
 /**
  * Command-center panels: exposure trend, AI analyst note and platform table.
  * All figures come from the demo data in data.js and are labelled as such.
@@ -70,7 +71,31 @@ function buildGauge() {
     </svg>`;
 }
 
+/**
+ * Latest Risk check result, shown on the Overview. Held in memory only:
+ * it is lost on refresh and never written to storage.
+ */
+function showLatestRisk(r) {
+  const el = document.getElementById('overview-risk-body');
+  if (!el) return;
+  if (!r) {
+    el.innerHTML = '<p class="risk-placeholder">Run the Risk check to see your result here. It is shown only in this browser tab and is cleared when you reload.</p>';
+    return;
+  }
+  const top = (r.findings || []).slice(0, 3)
+    .map((f) => `<li><strong>${escapeHtml(f.title)}</strong> (${escapeHtml(f.severity)})</li>`)
+    .join('');
+  el.innerHTML = `
+    <div class="risk-summary">
+      <div class="gauge-val">${escapeHtml(String(r.score))}/100</div>
+      <div class="gauge-label">${escapeHtml(r.level)} risk · ${escapeHtml(String(r.answered))} of ${escapeHtml(String(r.total))} answered</div>
+    </div>
+    ${top ? `<ul class="risk-top">${top}</ul>` : '<p class="risk-placeholder">No risky answers were given.</p>'}
+    <p class="risk-placeholder">Rules-based, not a verified assessment. Shown in this tab only.</p>`;
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  showLatestRisk(null);
   buildGauge();
   buildPredictive();
   buildTopography();

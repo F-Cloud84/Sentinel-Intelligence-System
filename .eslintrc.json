@@ -36,7 +36,8 @@
     "drawRepChart": "readonly",
     "escapeHtml": "readonly",
     "buildPredictive": "readonly",
-    "buildTopography": "readonly"
+    "buildTopography": "readonly",
+    "showLatestRisk": "readonly"
   },
   "rules": {
     "no-unused-vars": [

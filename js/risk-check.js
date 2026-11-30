@@ -111,6 +111,7 @@ async function scoreRiskAnswers() {
     if (!res.ok) throw new Error(data.error || 'scoring failed');
     lastAnswers = answers;
     renderRiskResult(data);
+    showLatestRisk(data);
     riskExplainCard.hidden = false;
     riskExplanation.hidden = true;
     riskConsent.checked = false;
