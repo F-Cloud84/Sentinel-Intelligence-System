@@ -10,6 +10,12 @@ function buildThreatMetrics() {
   el.innerHTML = THREAT_METRICS.map((m) => createMetricCard(m)).join('');
 }
 
+// One delegated listener for all threat cards, so no inline handler is needed.
+document.getElementById('threat-list').addEventListener('click', (event) => {
+  const card = event.target.closest('[data-threat]');
+  if (card) toggleThreat(Number(card.dataset.threat));
+});
+
 /**
  * Build threat cards
  */
@@ -18,7 +24,7 @@ function buildThreats() {
   el.innerHTML = THREATS.map((t) => {
     const s = SEV[t.sev];
     return `
-      <div class="threat-card" style="background: #0c1220; border-left-color: ${s.color}" onclick="toggleThreat(${t.id})">
+      <div class="threat-card" style="background: #0c1220; border-left-color: ${s.color}" data-threat="${t.id}">
         <div class="threat-header">
           ${sevBadge(t.sev)}
           <div style="flex: 1">

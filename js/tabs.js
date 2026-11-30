@@ -25,6 +25,11 @@ function switchTab(id) {
   }
 }
 
+// Tab buttons carry data-tab instead of inline handlers, so the page can run under a strict CSP.
+document.querySelectorAll('[data-tab]').forEach((btn) =>
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab))
+);
+
 // Redraw charts on window resize
 window.addEventListener('resize', () => {
   const active = document.querySelector('#panel-reputation.active');
