@@ -63,6 +63,7 @@ async function runAnalysis() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'analysis failed');
     renderAIResult(data);
+    showRemovalNote(data.removed);
   } catch (e) {
     errEl.textContent = `Analysis failed: ${e.message}`;
     errEl.style.display = 'block';
@@ -71,6 +72,15 @@ async function runAnalysis() {
     runBtn.textContent = 'Run AI Analysis →';
     updateRunState();
   }
+}
+
+/** Tell the user what was taken out before the text was sent. */
+function showRemovalNote(removed) {
+  if (!removed || removed.total === 0) return;
+  const note = document.createElement('div');
+  note.className = 'redaction-note';
+  note.textContent = `Removed before sending: ${removed.email} email address(es), ${removed.phone} phone number(s), ${removed.number} long number(s).`;
+  document.getElementById('ai-result').prepend(note);
 }
 
 const PRIORITY_COLOURS = { immediate: '#f87171', soon: '#fbbf24', eventually: '#34d399' };

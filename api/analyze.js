@@ -14,6 +14,7 @@ import {
   assertComplete,
 } from '../lib/analysis.js';
 import { checkRateLimit, clientIp, PER_IP_WINDOW_S } from '../lib/ratelimit.js';
+import { redactIdentifiers, totalRemoved } from '../lib/redact.js';
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514';
 /** Give up on the upstream model after this long, so the page never hangs. */
@@ -25,7 +26,8 @@ export const UPSTREAM_TIMEOUT_MS = 25000;
  * @param {{ apiKey: string, fetchImpl?: typeof fetch }} options
  */
 export async function analyse(input, { apiKey, fetchImpl = fetch }) {
-  const text = validateInput(input);
+  const checked = validateInput(input);
+  const { text: redacted, removed } = redactIdentifiers(checked);
   if (!apiKey) throw Object.assign(new Error('server is not configured'), { status: 500 });
 
   let res;
@@ -40,7 +42,7 @@ export async function analyse(input, { apiKey, fetchImpl = fetch }) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 1000,
-        messages: [{ role: 'user', content: buildPrompt(text) }],
+        messages: [{ role: 'user', content: buildPrompt(redacted) }],
       }),
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
@@ -60,7 +62,7 @@ export async function analyse(input, { apiKey, fetchImpl = fetch }) {
     throw Object.assign(new Error('model returned invalid JSON'), { status: 502 });
   }
   try {
-    return validateAnalysis(parsed);
+    return { ...validateAnalysis(parsed), removed: { ...removed, total: totalRemoved(removed) } };
   } catch (err) {
     throw Object.assign(new Error(err.message), { status: 502 });
   }
