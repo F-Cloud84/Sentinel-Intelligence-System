@@ -53,11 +53,11 @@
 
     <!-- Tab Navigation -->
     <div id="tabnav">
-      <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
-      <button class="tab-btn" onclick="switchTab('threats')">Threats <span class="tab-badge">6</span></button>
-      <button class="tab-btn" onclick="switchTab('reputation')">Reputation</button>
-      <button class="tab-btn" onclick="switchTab('footprint')">Footprint</button>
-      <button class="tab-btn" onclick="switchTab('ai')">AI Analysis</button>
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="threats">Threats <span class="tab-badge">6</span></button>
+      <button class="tab-btn" data-tab="reputation">Reputation</button>
+      <button class="tab-btn" data-tab="footprint">Footprint</button>
+      <button class="tab-btn" data-tab="ai">AI Analysis</button>
     </div>
 
     <!-- OVERVIEW TAB -->
@@ -140,6 +140,10 @@
           Describe your digital presence or a specific concern — Sentinel AI will assess privacy and security risks.
         </div>
         <textarea id="ai-input" placeholder="e.g. I use the same email and username across 10 platforms and my LinkedIn shows my home city..."></textarea>
+        <label class="consent">
+          <input type="checkbox" id="ai-consent" />
+          <span>I understand this text is sent to an AI service (Anthropic) for analysis. Email addresses, phone numbers and similar identifiers are removed first, but please do not include full names or anything you would not share with a third party. Sentinel stores nothing. <a href="PRIVACY.md">Privacy notes</a></span>
+        </label>
         <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px">
           <div class="ai-examples" id="ai-examples"></div>
           <button id="run-btn" class="disabled">Run AI Analysis →</button>

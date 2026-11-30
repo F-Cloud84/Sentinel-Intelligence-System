@@ -7,10 +7,19 @@
 const aiInput = document.getElementById('ai-input');
 const runBtn = document.getElementById('run-btn');
 
-aiInput.addEventListener('input', () => {
-  const hasText = aiInput.value.trim().length > 0;
-  runBtn.className = hasText ? 'ready' : 'disabled';
-});
+const consentBox = document.getElementById('ai-consent');
+
+/** The button is only ready when there is text and the user has agreed to it being sent. */
+function canRun() {
+  return aiInput.value.trim().length > 0 && consentBox.checked;
+}
+
+function updateRunState() {
+  runBtn.className = canRun() ? 'ready' : 'disabled';
+}
+
+aiInput.addEventListener('input', updateRunState);
+consentBox.addEventListener('change', updateRunState);
 
 /** Build example buttons. Examples are fixed strings in data.js, but are still escaped. */
 function buildAIExamples() {
@@ -26,14 +35,13 @@ function buildAIExamples() {
 /** @param {number} i */
 function setExample(i) {
   aiInput.value = AI_EXAMPLES[i];
-  runBtn.className = 'ready';
+  updateRunState();
 }
 
 /** Run the analysis through the server endpoint. */
 async function runAnalysis() {
-  if (runBtn.className === 'disabled') return;
+  if (!canRun()) return;
   const q = aiInput.value.trim();
-  if (!q) return;
 
   const loading = document.getElementById('ai-loading');
   const errEl = document.getElementById('ai-error');
@@ -50,19 +58,29 @@ async function runAnalysis() {
     const res = await fetch('/api/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ input: q }),
+      body: JSON.stringify({ input: q, consent: consentBox.checked }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'analysis failed');
     renderAIResult(data);
+    showRemovalNote(data.removed);
   } catch (e) {
     errEl.textContent = `Analysis failed: ${e.message}`;
     errEl.style.display = 'block';
   } finally {
     loading.style.display = 'none';
     runBtn.textContent = 'Run AI Analysis →';
-    runBtn.className = aiInput.value.trim() ? 'ready' : 'disabled';
+    updateRunState();
   }
+}
+
+/** Tell the user what was taken out before the text was sent. */
+function showRemovalNote(removed) {
+  if (!removed || removed.total === 0) return;
+  const note = document.createElement('div');
+  note.className = 'redaction-note';
+  note.textContent = `Removed before sending: ${removed.email} email address(es), ${removed.phone} phone number(s), ${removed.number} long number(s).`;
+  document.getElementById('ai-result').prepend(note);
 }
 
 const PRIORITY_COLOURS = { immediate: '#f87171', soon: '#fbbf24', eventually: '#34d399' };
