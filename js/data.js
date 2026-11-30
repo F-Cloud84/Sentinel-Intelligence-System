@@ -2,6 +2,8 @@
  * DEMO DATA. Every person, account, threat, score and timestamp in this file is
  * invented for illustration. None of it comes from a real scan.
  */
+/* exported THREATS, PLATFORMS, REP_DATA, LIVE_ALERTS, TIMELINE, RECS, SCAN_BARS, SEV, GRAPH_NODES, AI_EXAMPLES, REP_PLATFORMS, OVERVIEW_METRICS, THREAT_METRICS, REPUTATION_METRICS, FOOTPRINT_METRICS, IMG_INTEL */
+
 
 const THREATS = [
   {

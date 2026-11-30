@@ -1,6 +1,8 @@
 /**
  * Live topography panel. Decorative dot map with demo pins; no real locations or traffic.
  */
+/* exported buildTopography */
+
 
 const TOPO_PINS = [
   { x: 150, y: 110, color: '#f87171', label: 'Multiple failed sign-ins' },
