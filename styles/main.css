@@ -1390,3 +1390,26 @@ textarea {
 @media (max-width: 768px) {
   .cc-row { grid-template-columns: 1fr; }
 }
+
+/* Reference layout: three-up row, full-width table */
+.cc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.cc-grid-3 .card { display: flex; flex-direction: column; }
+.cc-table-card { margin-top: 12px; }
+.cc-grid-3 .analyst-note { margin-top: 12px; }
+.gauge-items {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.gauge-item { text-align: center; flex: 1; }
+.gauge-val { font-size: 18px; font-weight: 600; color: #60a5fa; font-variant-numeric: tabular-nums; }
+.gauge-label { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+@media (max-width: 960px) {
+  .cc-grid-3 { grid-template-columns: 1fr; }
+}

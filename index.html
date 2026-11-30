@@ -64,6 +64,29 @@
     <!-- OVERVIEW TAB -->
     <div class="content tab-panel active" id="panel-overview">
       <div class="metrics-grid metrics-4" id="overview-metrics"></div>
+
+      <div class="cc-grid-3">
+        <div class="card">
+          <div class="card-title">Identity protection <span class="demo-tag">demo</span></div>
+          <div id="protection-gauge"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Exposure score trend <span class="demo-tag">demo</span></div>
+          <div id="trend-chart"></div>
+          <div id="analyst-note" class="analyst-note"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Identity graph</div>
+          <svg id="identity-graph" viewBox="0 0 280 280" width="100%" style="display: block"></svg>
+          <div class="graph-legend" id="graph-legend"></div>
+        </div>
+      </div>
+
+      <div class="card cc-table-card">
+        <div class="card-title">Connected accounts &amp; sources <span class="demo-tag">demo</span></div>
+        <div id="platform-table"></div>
+      </div>
+
       <div class="overview-main">
         <div class="overview-left">
           <div class="card">
@@ -77,29 +100,10 @@
         </div>
         <div class="overview-right">
           <div class="card">
-            <div class="card-title">Identity Graph</div>
-            <svg id="identity-graph" viewBox="0 0 280 280" width="100%" style="display: block"></svg>
-            <div class="graph-legend" id="graph-legend"></div>
-          </div>
-          <div class="card">
             <div class="card-title">Scan Status</div>
             <div id="scan-bars"></div>
           </div>
         </div>
-      </div>
-      <div class="cc-row">
-        <div class="card">
-          <div class="card-title">Exposure score trend <span class="demo-tag">demo</span></div>
-          <div id="trend-chart"></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Analyst note</div>
-          <div id="analyst-note" class="analyst-note"></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title">Platforms checked <span class="demo-tag">demo</span></div>
-        <div id="platform-table"></div>
       </div>
     </div>
 
