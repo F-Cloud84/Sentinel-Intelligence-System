@@ -11,7 +11,7 @@
 body {
   background: #07090f;
   color: #e2e8f0;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   min-height: 100vh;
 }
 
@@ -113,7 +113,7 @@ body {
 .sublogo {
   font-size: 10px;
   color: #4b6080;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.06em;
 }
 
@@ -129,7 +129,7 @@ body {
 .live-label {
   font-size: 10px;
   color: #34d399;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.08em;
 }
 
@@ -146,7 +146,7 @@ body {
   overflow: hidden;
   font-size: 11px;
   color: #94a3b8;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   transition: opacity 0.3s;
 }
 
@@ -180,7 +180,7 @@ body {
   font-weight: 600;
   font-size: 14px;
   color: #38bdf8;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   flex-shrink: 0;
 }
 
@@ -194,7 +194,7 @@ body {
 .bstat-label {
   font-size: 10px;
   color: #4b6080;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-align: right;
@@ -203,7 +203,7 @@ body {
 .bstat-val {
   font-size: 14px;
   font-weight: 600;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   text-align: right;
 }
 
@@ -232,7 +232,7 @@ body {
   letter-spacing: 0.04em;
   transition: color 0.15s, border-color 0.15s;
   white-space: nowrap;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .tab-btn.active {
@@ -247,7 +247,7 @@ body {
   border-radius: 3px;
   background: rgba(248, 113, 113, 0.15);
   color: #f87171;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 /* ════════════════════════════════════════════════════
@@ -266,7 +266,7 @@ body {
   color: #64748b;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   margin-bottom: 12px;
 }
 
@@ -304,7 +304,7 @@ body {
 .metric-label {
   font-size: 10px;
   color: #64748b;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -312,7 +312,7 @@ body {
 .metric-value {
   font-size: 28px;
   font-weight: 600;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   line-height: 1;
 }
 
@@ -331,7 +331,7 @@ body {
   letter-spacing: 0.08em;
   padding: 2px 7px;
   border-radius: 4px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   white-space: nowrap;
 }
 
@@ -442,7 +442,7 @@ body {
   font-size: 10px;
   color: #4b6080;
   margin-top: 2px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 /* ════════════════════════════════════════════════════
@@ -465,7 +465,7 @@ body {
   font-size: 9px;
   padding: 2px 6px;
   border-radius: 3px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   flex-shrink: 0;
@@ -497,7 +497,7 @@ body {
 
 .scan-bar-val {
   font-size: 10px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .scan-bar-bg {
@@ -542,7 +542,7 @@ body {
 .threat-meta {
   font-size: 10px;
   color: #4b6080;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   margin-top: 2px;
 }
 
@@ -576,7 +576,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #94a3b8;
   cursor: pointer;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 /* ════════════════════════════════════════════════════
@@ -608,7 +608,7 @@ body {
   justify-content: center;
   font-size: 10px;
   font-weight: 600;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   flex-shrink: 0;
 }
 
@@ -659,7 +659,7 @@ body {
   justify-content: center;
   font-size: 9px;
   font-weight: 700;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   flex-shrink: 0;
 }
 
@@ -685,7 +685,7 @@ body {
 .platform-followers {
   font-size: 10px;
   color: #64748b;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   margin-bottom: 3px;
 }
 
@@ -704,7 +704,7 @@ body {
 .img-count {
   font-size: 22px;
   font-weight: 600;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 /* ════════════════════════════════════════════════════
@@ -722,7 +722,7 @@ body {
   font-size: 13px;
   resize: vertical;
   outline: none;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   line-height: 1.5;
 }
 
@@ -745,7 +745,7 @@ body {
   background: rgba(167, 139, 250, 0.08);
   border: 1px solid rgba(167, 139, 250, 0.2);
   color: #a78bfa;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 #run-btn {
@@ -756,7 +756,7 @@ body {
   cursor: pointer;
   border: 1px solid rgba(167, 139, 250, 0.4);
   font-weight: 500;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   transition: background 0.15s, color 0.15s;
 }
 
@@ -776,7 +776,7 @@ body {
   padding: 32px;
   font-size: 12px;
   color: #64748b;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   display: none;
 }
 
@@ -819,7 +819,7 @@ body {
   font-size: 11px;
   color: #a78bfa;
   font-weight: 500;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .ai-threat-desc {
@@ -844,7 +844,7 @@ body {
   font-size: 9px;
   padding: 2px 6px;
   border-radius: 3px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   flex-shrink: 0;
@@ -883,7 +883,7 @@ body {
 .legend-label {
   font-size: 9px;
   color: #4b6080;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 /* ════════════════════════════════════════════════════

@@ -30,8 +30,8 @@ function buildGraph() {
   GRAPH_NODES.forEach((n) => {
     html += `
       <circle cx="${n.x}" cy="${n.y}" r="17" fill="${n.color}" fill-opacity="0.15" stroke="${n.color}" stroke-width="1.2"/>
-      <text x="${n.x}" y="${n.y}" text-anchor="middle" dominant-baseline="central" font-size="8" fill="${n.color}" font-family="'IBM Plex Mono',monospace" font-weight="500">${n.short}</text>
-      <text x="${n.x}" y="${n.y + 27}" text-anchor="middle" font-size="7" fill="rgba(148,163,184,0.75)" font-family="'IBM Plex Mono',monospace">${n.label}</text>
+      <text x="${n.x}" y="${n.y}" text-anchor="middle" dominant-baseline="central" font-size="8" fill="${n.color}" font-family="'JetBrains Mono',monospace" font-weight="500">${n.short}</text>
+      <text x="${n.x}" y="${n.y + 27}" text-anchor="middle" font-size="7" fill="rgba(148,163,184,0.75)" font-family="'JetBrains Mono',monospace">${n.label}</text>
     `;
   });
 
@@ -45,8 +45,8 @@ function buildGraph() {
   // Centre dot and label
   html += `
     <circle cx="140" cy="140" r="30" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="1.5"/>
-    <text x="140" y="137" text-anchor="middle" font-size="7.5" fill="#38bdf8" font-family="'IBM Plex Mono',monospace" font-weight="500" letter-spacing="1">YOU</text>
-    <text x="140" y="149" text-anchor="middle" font-size="6.5" fill="rgba(56,189,248,0.55)" font-family="'IBM Plex Mono',monospace">Alex Chen</text>
+    <text x="140" y="137" text-anchor="middle" font-size="7.5" fill="#38bdf8" font-family="'JetBrains Mono',monospace" font-weight="500" letter-spacing="1">YOU</text>
+    <text x="140" y="149" text-anchor="middle" font-size="6.5" fill="rgba(56,189,248,0.55)" font-family="'JetBrains Mono',monospace">Alex Chen</text>
   `;
 
   svg.innerHTML = html;
