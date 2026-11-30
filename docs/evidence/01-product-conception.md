@@ -27,6 +27,9 @@ A demonstration. The dashboard shows invented data. No user accounts or stored s
 
 ## Why it was built
 
+Sentinel is being developed as a digital identity intelligence platform. The project has a
+React and React Native prototype, an investor proposal, and an application to CoCreate Pitch 2026,
+which was confirmed as received on 10 June 2026. No outcome has been recorded.
+
 [To be completed by the author in their own words: the personal or professional reason for
-building Sentinel, and what prompted it. This section has not been filled in from the repository
-because the reason is not recorded there.]
+building Sentinel, and what prompted it. The repository does not record this.]
