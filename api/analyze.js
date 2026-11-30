@@ -10,9 +10,12 @@ import {
   buildPrompt,
   parseModelJson,
   validateAnalysis,
+  assertComplete,
 } from '../lib/analysis.js';
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514';
+/** Give up on the upstream model after this long, so the page never hangs. */
+export const UPSTREAM_TIMEOUT_MS = 25000;
 
 /**
  * Core logic, separated from the HTTP handler so it can be tested with a fake fetch.
@@ -23,22 +26,30 @@ export async function analyse(input, { apiKey, fetchImpl = fetch }) {
   const text = validateInput(input);
   if (!apiKey) throw Object.assign(new Error('server is not configured'), { status: 500 });
 
-  const res = await fetchImpl('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: 1000,
-      messages: [{ role: 'user', content: buildPrompt(text) }],
-    }),
-  });
+  let res;
+  try {
+    res = await fetchImpl('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: buildPrompt(text) }],
+      }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+  } catch (err) {
+    const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
+    throw Object.assign(new Error(timedOut ? 'analysis timed out' : 'upstream error'), { status: 502 });
+  }
   if (!res.ok) throw Object.assign(new Error('upstream error'), { status: 502 });
 
   const data = await res.json();
+  assertComplete(data);
   const reply = (data.content || []).map((b) => b.text || '').join('');
   let parsed;
   try {
@@ -46,7 +57,11 @@ export async function analyse(input, { apiKey, fetchImpl = fetch }) {
   } catch {
     throw Object.assign(new Error('model returned invalid JSON'), { status: 502 });
   }
-  return validateAnalysis(parsed);
+  try {
+    return validateAnalysis(parsed);
+  } catch (err) {
+    throw Object.assign(new Error(err.message), { status: 502 });
+  }
 }
 
 export default async function handler(req, res) {
@@ -59,7 +74,9 @@ export default async function handler(req, res) {
     return res.status(200).json({ ...result, meta: { model: MODEL, generatedAt: new Date().toISOString(), note: 'AI-generated; not a verified security assessment.' } });
   } catch (err) {
     const status = err.status || 400;
-    const message = status >= 500 ? 'analysis unavailable' : err.message;
+    // 502 messages are all written in this code (timeouts, truncation, bad output),
+    // so they are safe to show. Other 5xx errors stay generic.
+    const message = status >= 500 && status !== 502 ? 'analysis unavailable' : err.message;
     return res.status(status).json({ error: message });
   }
 }

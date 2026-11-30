@@ -119,8 +119,9 @@ function renderAIResult(r) {
     </div>
     ${threats ? `<div class="card"><div class="card-title">Identified Threats</div>${threats}</div>` : ''}
     ${recs ? `<div class="card"><div class="card-title">Recommendations</div>${recs}</div>` : ''}
-    <div class="card" style="font-size: 11px; color: #64748b">
-      AI-generated analysis. It is not a verified security assessment.
+    <div class="card" style="font-size: 11px; color: #64748b; line-height: 1.6">
+      AI-generated analysis, based only on the text you entered. It was not checked against any account, breach record or live scan, and it is not a verified security assessment.
+      ${r.meta ? `<br>Model: ${escapeHtml(r.meta.model)} · Generated: ${escapeHtml(r.meta.generatedAt)}` : ''}
     </div>
   `;
   resultEl.style.display = 'flex';
