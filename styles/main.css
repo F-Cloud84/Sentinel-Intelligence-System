@@ -1413,3 +1413,17 @@ textarea {
 @media (max-width: 960px) {
   .cc-grid-3 { grid-template-columns: 1fr; }
 }
+
+.cc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cc-grid-2 .card { display: flex; flex-direction: column; }
+#topography { height: 260px; }
+#topography svg { border-radius: 10px; display: block; }
+#predictive-chart svg { display: block; }
+@media (max-width: 960px) {
+  .cc-grid-2 { grid-template-columns: 1fr; }
+}
