@@ -12,6 +12,7 @@ import {
   validateAnalysis,
   assertComplete,
 } from '../lib/analysis.js';
+import { checkRateLimit, clientIp, PER_IP_WINDOW_S } from '../lib/ratelimit.js';
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514';
 /** Give up on the upstream model after this long, so the page never hangs. */
@@ -69,6 +70,18 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'method not allowed' });
   }
+  // Check the limit before any model call, so refused requests cost nothing.
+  const limit = await checkRateLimit({ ip: clientIp(req) });
+  if (!limit.allowed) {
+    const messages = {
+      visitor: 'You have reached the limit for now. Please try again in about 10 minutes.',
+      daily: 'The daily limit for AI analysis has been reached. Please try again tomorrow.',
+      unavailable: 'Analysis is temporarily unavailable. Please try again later.',
+    };
+    if (limit.reason === 'visitor') res.setHeader('Retry-After', String(PER_IP_WINDOW_S));
+    return res.status(limit.reason === 'unavailable' ? 503 : 429).json({ error: messages[limit.reason] });
+  }
+
   try {
     const result = await analyse(req.body?.input, { apiKey: process.env.ANTHROPIC_API_KEY });
     return res.status(200).json({ ...result, meta: { model: MODEL, generatedAt: new Date().toISOString(), note: 'AI-generated; not a verified security assessment.' } });
