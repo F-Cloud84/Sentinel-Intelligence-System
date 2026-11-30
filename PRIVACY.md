@@ -17,6 +17,21 @@ Analysis tab is not written to disk, logged, or kept after the response is retur
 | Nothing from you | Have I Been Pwned | The breach catalogue is fetched by the server; no visitor data is sent |
 | Font requests | Google Fonts | Loads the typefaces. Google receives your IP address, as with any font request |
 
+## What the AI provider does with the text
+
+Anthropic is a third-party processor. Under its standard API terms, Anthropic automatically
+deletes inputs and outputs from its backend within 30 days of receipt or generation.
+Exceptions include a zero data retention agreement, retention needed to enforce its Usage
+Policy, and retention required by law. Flagged content can be kept for up to two years.
+Source: Anthropic privacy centre, "How long do you store commercial API data"
+(https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-commercial-api-data),
+and the retention article (https://support.claude.com/en/articles/10023548-how-long-do-you-store-my-data).
+
+Sentinel does not hold a zero data retention agreement with Anthropic. Anyone deploying
+Sentinel should check their own agreement, because the terms above are the standard
+ones, not a contract. Visitors should assume the text may be kept by the provider for
+up to 30 days, even though Sentinel itself keeps nothing.
+
 ## Identifiers removed before sending
 
 Before text is sent to the AI provider, the server replaces:
@@ -55,3 +70,6 @@ endpoint directly.
 - Sentinel does not check whether an email address or account belongs to you.
 - If you add accounts or storage in future, this file and `SECURITY.md` must be
   updated before release.
+- The prompt separates the visitor's text from instructions, and that text cannot end its
+  own delimited section. This reduces prompt injection but does not eliminate it. AI output
+  is treated as untrusted, validated against a fixed shape and escaped before display.

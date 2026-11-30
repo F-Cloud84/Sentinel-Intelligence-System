@@ -110,7 +110,7 @@ Summary of the controls:
 ## Testing and quality
 
 ```bash
-npm test        # 56 unit and handler tests, no network access needed
+npm test        # 60 unit and handler tests, no network access needed
 npm run lint    # ESLint; warnings are reported but do not fail the build
 npm run build   # Vite production build
 ```
@@ -131,6 +131,7 @@ Test files:
 | `ratelimit.test.js`, `reliability.test.js` | Limits, failure handling and honest errors |
 | `audit.test.js`, `handler-privacy.test.js` | Content-free logging and cache headers |
 | `security-config.test.js` | Headers, CSP strictness, no inline handlers |
+| `prompt-injection.test.js` | Hostile delimiter inputs cannot end the data block |
 | `breaches.test.js`, `escape.test.js` | Breach normalisation and escaping |
 
 ## Running locally
@@ -145,6 +146,10 @@ Without `ANTHROPIC_API_KEY`, the AI tab reports that analysis is not turned on. 
 Upstash variables, the rate limiter is off, which is suitable only for local development.
 
 ## Deployment
+
+Status: the Vercel project `sentinel-intelligence-system` has a READY deployment at
+`sentinel-intelligence-system-gules.vercel.app`. Previews are behind Vercel login, and no
+production promotion is recorded yet. The AI tab is disabled until `ANTHROPIC_API_KEY` is set.
 
 Deploy to Vercel. Set these environment variables for production:
 
@@ -162,6 +167,10 @@ Deploy to Vercel. Set these environment variables for production:
   particular person's details appear in a breach.
 - The demo tabs show invented data.
 - Google Fonts receives visitors' IP addresses.
+- Prompt-injection protection is partial. Hostile delimiter strings are neutralised and tested,
+  but a model can still be steered by cleverly written text. Output is validated and escaped.
+- The redaction is pattern-based and can miss identifiers.
+- The AI provider keeps inputs and outputs for up to 30 days under standard terms (see `PRIVACY.md`).
 - No dependency scanning runs automatically yet. Run `npm audit` before each deployment.
 
 ## Not built yet
