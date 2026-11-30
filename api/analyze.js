@@ -6,6 +6,7 @@
  * The browser never sees it and never calls Anthropic directly.
  */
 import {
+  hasConsent,
   validateInput,
   buildPrompt,
   parseModelJson,
@@ -73,6 +74,11 @@ export default async function handler(req, res) {
   // No key means AI is switched off for this deployment. Say so plainly, and make no calls.
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(503).json({ error: 'AI analysis is not turned on for this test version yet.' });
+  }
+
+  // Refuse before any model call or rate-limit lookup unless the user has consented.
+  if (!hasConsent(req.body)) {
+    return res.status(400).json({ error: 'Please confirm you agree to the text being sent for analysis.' });
   }
 
   // Check the limit before any model call, so refused requests cost nothing.
