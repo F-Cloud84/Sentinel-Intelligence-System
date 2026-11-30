@@ -58,6 +58,7 @@
       <button class="tab-btn" data-tab="reputation">Reputation</button>
       <button class="tab-btn" data-tab="footprint">Footprint</button>
       <button class="tab-btn" data-tab="ai">AI Analysis</button>
+      <button class="tab-btn" data-tab="risk">Risk check</button>
     </div>
 
     <!-- OVERVIEW TAB -->
@@ -153,6 +154,28 @@
       <div id="ai-error"></div>
       <div id="ai-result"></div>
     </div>
+    <div class="content tab-panel" id="panel-risk">
+      <div class="card" style="border-top: 2px solid #34d399">
+        <div class="card-title" style="margin-bottom: 4px">Risk check</div>
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 14px">
+          Answer the questions you are comfortable with. Choose "Not sure" for anything you do not know. Sentinel scores your answers with fixed rules and stores nothing. Nothing you type here is sent to an AI service unless you ask for an explanation.
+        </div>
+        <form id="risk-form" class="risk-form"><div id="risk-questions">Loading questions…</div></form>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+          <button id="risk-score" class="ready" type="button">Score my answers</button>
+        </div>
+        <div id="risk-error" class="risk-error" hidden></div>
+      </div>
+      <div id="risk-result" class="card risk-result" hidden></div>
+      <div class="card" id="risk-explain-card" hidden>
+        <label class="consent">
+          <input type="checkbox" id="risk-consent" />
+          <span>Send these findings (only the rule names and scores, not your answers) to an AI service to get a plain-language explanation. The score will not change. <a href="PRIVACY.md">Privacy notes</a></span>
+        </label>
+        <button id="risk-explain" class="disabled" type="button">Explain these findings with AI</button>
+        <div id="risk-explanation" hidden></div>
+      </div>
+    </div>
     <footer class="site-footer">
       Created by <strong>Olujimmy Elijah Olufunsho Ogunbajo (MBCS)</strong>
     </footer>
@@ -170,5 +193,6 @@
   <script src="js/footprint.js"></script>
   <script src="js/breaches-panel.js"></script>
   <script src="js/ai-analysis.js"></script>
+  <script src="js/risk-check.js"></script>
 </body>
 </html>

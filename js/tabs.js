@@ -16,7 +16,7 @@ function switchTab(id) {
 
   // Highlight active button
   const btns = document.querySelectorAll('.tab-btn');
-  const labels = { overview: 0, threats: 1, reputation: 2, footprint: 3, ai: 4 };
+  const labels = { overview: 0, threats: 1, reputation: 2, footprint: 3, ai: 4, risk: 5 };
   btns[labels[id]].classList.add('active');
 
   // Special case: draw reputation chart when tab opens

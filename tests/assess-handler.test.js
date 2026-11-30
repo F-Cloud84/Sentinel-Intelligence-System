@@ -33,9 +33,16 @@ test('rejects non-object answers', async () => {
   assert.equal(res.code, 400);
 });
 
-test('rejects GET', async () => {
+test('GET returns the question list', async () => {
   const res = fakeRes();
   await quiet(() => handler({ method: 'GET', body: {} }, res));
+  assert.equal(res.code, 200);
+  assert.ok(res.body.signals.reusesPasswords);
+});
+
+test('rejects PUT', async () => {
+  const res = fakeRes();
+  await quiet(() => handler({ method: 'PUT', body: {} }, res));
   assert.equal(res.code, 405);
 });
 

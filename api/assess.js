@@ -1,11 +1,11 @@
 /**
  * POST /api/assess
- * Body: { "answers": { "reusesPasswords": "yes" | "no" | "unknown", ... } }
+ * GET returns the questions. POST body: { "answers": { "reusesPasswords": "yes" | "no" | "unknown", ... } }
  *
  * Deterministic scoring only. No AI call, no external lookup, nothing stored.
  * Accepts structured answers only, so there is no free text to redact.
  */
-import { assessRisk } from '../lib/risk-rules.js';
+import { assessRisk, SIGNALS } from '../lib/risk-rules.js';
 import { auditEvent } from '../lib/audit.js';
 
 export default async function handler(req, res) {
@@ -16,8 +16,12 @@ export default async function handler(req, res) {
     return res.status(status).json(body);
   };
 
+  // GET returns the questions, so the page and the rules share one list.
+  if (req.method === 'GET') {
+    return done(200, { signals: SIGNALS, answers: ['yes', 'no', 'unknown'] }, 'questions');
+  }
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return done(405, { error: 'method not allowed' }, 'method_not_allowed');
   }
   const answers = req.body?.answers;
