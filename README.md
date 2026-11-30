@@ -7,7 +7,7 @@ public data-breach history from Have I Been Pwned.
 
 > **Status: demo.** The dashboard tabs show invented data for illustration. The AI tab
 > analyses only the text a visitor types, and it does not look up or scan any person,
-> account or email address. Sentinel has no user accounts and stores no user data.
+> account or email address. Sentinel has no user accounts and does not keep visitors' text or answers. It keeps only hashed visitor counts for rate limiting.
 
 ## Features
 
