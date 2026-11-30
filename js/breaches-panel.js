@@ -13,7 +13,10 @@ async function loadBreachCatalogue() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'unavailable');
 
-    status.innerHTML = `${escapeHtml(data.attribution)}<br>Fetched: ${escapeHtml(data.fetchedAt)} · ${escapeHtml(String(data.count))} breaches listed`;
+    const staleNote = data.stale
+      ? '<br><span style="color: #fbbf24">The live source is unavailable right now, so this is the last copy we saved.</span>'
+      : '';
+    status.innerHTML = `${escapeHtml(data.attribution)}<br>Fetched: ${escapeHtml(data.fetchedAt)} · ${escapeHtml(String(data.count))} breaches listed${staleNote}`;
     list.innerHTML = data.items
       .slice(0, 10)
       .map(

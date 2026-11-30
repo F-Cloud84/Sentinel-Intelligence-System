@@ -33,25 +33,28 @@ test('parseModelJson throws on non-JSON text', () => {
   assert.throws(() => parseModelJson('Sure! Here is your analysis'));
 });
 
-test('validateAnalysis clamps score and replaces unknown enum values', () => {
+test('validateAnalysis clamps score and drops items with unknown labels', () => {
   const out = validateAnalysis({
-    riskLevel: 'extreme',
+    riskLevel: 'critical',
     riskScore: 250,
     summary: 'ok',
     threats: [{ type: 'Phishing', description: 'd', severity: 'bogus' }],
     recommendations: [{ action: 'Act', priority: 'now', description: 'why' }],
     exposureCategories: ['email'],
   });
-  assert.equal(out.riskLevel, 'medium');
+  assert.equal(out.riskLevel, 'critical');
   assert.equal(out.riskScore, 100);
-  assert.equal(out.threats[0].severity, 'medium');
-  assert.equal(out.recommendations[0].priority, 'soon');
+  assert.deepEqual(out.threats, [], 'a threat with an unknown severity is dropped, not guessed');
+  assert.deepEqual(out.recommendations, [], 'a recommendation with an unknown priority is dropped');
 });
 
-test('validateAnalysis drops non-array fields and truncates long strings', () => {
-  const out = validateAnalysis({ riskLevel: 'high', riskScore: 'n/a', summary: 'x'.repeat(2000), threats: 'nope' });
+test('validateAnalysis refuses to invent a level or score, and truncates long strings', () => {
+  assert.throws(
+    () => validateAnalysis({ riskLevel: 'high', riskScore: 'n/a', summary: 'x' }),
+    /missing a valid risk level or score/
+  );
+  const out = validateAnalysis({ riskLevel: 'high', riskScore: 60, summary: 'x'.repeat(2000), threats: 'nope' });
   assert.deepEqual(out.threats, []);
-  assert.equal(out.riskScore, 50);
   assert.equal(out.summary.length, 600);
 });
 

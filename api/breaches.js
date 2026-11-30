@@ -6,23 +6,35 @@
 import { BREACHES_URL, normaliseBreaches } from '../lib/breaches.js';
 
 const TTL_MS = 60 * 60 * 1000;
+const UPSTREAM_TIMEOUT_MS = 10000;
 let cache = null;
 
 /**
+ * Return the catalogue. If the upstream fails but we hold an earlier good copy,
+ * return that copy marked `stale: true` with its original fetch time, so the page
+ * can say so instead of showing an error or pretending the data is fresh.
  * @param {{ fetchImpl?: typeof fetch, now?: () => Date, useCache?: boolean }} options
  */
 export async function getBreaches({ fetchImpl = fetch, now = () => new Date(), useCache = true } = {}) {
   const current = now().getTime();
   if (useCache && cache && current - cache.at < TTL_MS) return cache.value;
 
-  const res = await fetchImpl(BREACHES_URL, {
-    headers: { 'user-agent': 'sentinel-demo (educational dashboard)' },
-  });
-  if (!res.ok) throw Object.assign(new Error('upstream error'), { status: 502 });
-  const fetchedAt = now().toISOString();
-  const value = normaliseBreaches(await res.json(), fetchedAt);
-  cache = { at: current, value };
-  return value;
+  try {
+    const res = await fetchImpl(BREACHES_URL, {
+      headers: { 'user-agent': 'sentinel-demo (educational dashboard)' },
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+    if (!res.ok) throw Object.assign(new Error('upstream error'), { status: 502 });
+    const fetchedAt = now().toISOString();
+    const value = { ...normaliseBreaches(await res.json(), fetchedAt), stale: false };
+    cache = { at: current, value };
+    return value;
+  } catch {
+    if (cache) {
+      return { ...cache.value, stale: true };
+    }
+    throw Object.assign(new Error('upstream error'), { status: 502 });
+  }
 }
 
 /** Test helper: clear the in-memory cache. */
