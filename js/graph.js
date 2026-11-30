@@ -7,13 +7,22 @@
  */
 function buildGraph() {
   const svg = document.getElementById('identity-graph');
-  let html = '';
+  let html = `
+    <defs>
+      <filter id="node-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g fill="none" stroke="rgba(56,189,248,0.10)" stroke-width="0.8">
+      <circle cx="140" cy="140" r="70"/><circle cx="140" cy="140" r="104"/>
+    </g>`;
 
   // Connection lines
   GRAPH_NODES.forEach((n) => {
     const sw = n.risk === 'critical' ? '1.5' : '0.8';
     const da = n.risk === 'low' ? 'none' : '5 3';
-    html += `<line x1="140" y1="140" x2="${n.x}" y2="${n.y}" stroke="${n.color}" stroke-width="${sw}" opacity="0.25" stroke-dasharray="${da}"/>`;
+    html += `<line x1="140" y1="140" x2="${n.x}" y2="${n.y}" stroke="${n.color}" stroke-width="${sw}" opacity="0.4" stroke-dasharray="${da}"/>`;
   });
 
   // Pulse rings for critical/high risk nodes
@@ -29,7 +38,7 @@ function buildGraph() {
   // Node circles and labels
   GRAPH_NODES.forEach((n) => {
     html += `
-      <circle cx="${n.x}" cy="${n.y}" r="17" fill="${n.color}" fill-opacity="0.15" stroke="${n.color}" stroke-width="1.2"/>
+      <circle cx="${n.x}" cy="${n.y}" r="17" fill="${n.color}" fill-opacity="0.22" stroke="${n.color}" stroke-width="1.4" filter="url(#node-glow)"/>
       <text x="${n.x}" y="${n.y}" text-anchor="middle" dominant-baseline="central" font-size="8" fill="${n.color}" font-family="'JetBrains Mono',monospace" font-weight="500">${n.short}</text>
       <text x="${n.x}" y="${n.y + 27}" text-anchor="middle" font-size="7" fill="rgba(148,163,184,0.75)" font-family="'JetBrains Mono',monospace">${n.label}</text>
     `;
@@ -44,7 +53,7 @@ function buildGraph() {
 
   // Centre dot and label
   html += `
-    <circle cx="140" cy="140" r="30" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="140" cy="140" r="30" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.5" filter="url(#node-glow)"/>
     <text x="140" y="137" text-anchor="middle" font-size="7.5" fill="#38bdf8" font-family="'JetBrains Mono',monospace" font-weight="500" letter-spacing="1">YOU</text>
     <text x="140" y="149" text-anchor="middle" font-size="6.5" fill="rgba(56,189,248,0.55)" font-family="'JetBrains Mono',monospace">Alex Chen</text>
   `;
