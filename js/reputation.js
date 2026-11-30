@@ -1,6 +1,8 @@
 /**
  * Reputation tab rendering and chart
  */
+/* exported drawRepChart */
+
 
 /**
  * Build reputation metrics

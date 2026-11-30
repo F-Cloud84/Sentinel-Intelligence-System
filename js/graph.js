@@ -1,6 +1,8 @@
 /**
  * Identity graph SVG rendering
  */
+/* exported buildGraph */
+
 
 /**
  * Build and render the identity graph

@@ -14,7 +14,6 @@ const riskExplainBtn = document.getElementById('risk-explain');
 const riskExplanation = document.getElementById('risk-explanation');
 
 let lastAnswers = null;
-let lastAssessment = null;
 
 const ANSWER_LABELS = { yes: 'Yes', no: 'No', unknown: 'Not sure' };
 
@@ -111,7 +110,6 @@ async function scoreRiskAnswers() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'scoring failed');
     lastAnswers = answers;
-    lastAssessment = data;
     renderRiskResult(data);
     riskExplainCard.hidden = false;
     riskExplanation.hidden = true;

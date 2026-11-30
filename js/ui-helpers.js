@@ -1,6 +1,8 @@
 /**
  * UI helper functions
  */
+/* exported sevBadge, createMetricCard, createGraphLegend */
+
 
 /**
  * Create severity badge HTML
