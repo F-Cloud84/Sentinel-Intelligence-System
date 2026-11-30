@@ -3,26 +3,26 @@
    ════════════════════════════════════════════════════ */
 
 :root {
-  --bg: #05070d;
-  --surface: #0b1020;
-  --surface-raised: #101a2e;
-  --border: rgba(148, 180, 255, 0.1);
-  --border-strong: rgba(148, 180, 255, 0.2);
-  --text: #e6edf7;
-  --text-2: #a3b1c6;
-  --text-3: #6b7d99;
-  --accent: #38bdf8;
-  --accent-2: #a78bfa;
-  --ok: #34d399;
-  --warn: #fbbf24;
-  --high: #fb923c;
-  --crit: #f87171;
+  --bg: #0f1419;
+  --surface: #151c24;
+  --surface-raised: #1a232e;
+  --border: rgba(160, 180, 200, 0.12);
+  --border-strong: rgba(160, 180, 200, 0.22);
+  --text: #dbe2ea;
+  --text-2: #9aa8b8;
+  --text-3: #6f7f92;
+  --accent: #7fa8c4;
+  --accent-2: #a396c7;
+  --ok: #7fb89a;
+  --warn: #d6b572;
+  --high: #d69a72;
+  --crit: #d68080;
   --radius: 14px;
   --radius-sm: 9px;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --display: 'Orbitron', var(--sans);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 6px 18px -12px rgba(0, 0, 0, 0.5);
 }
 
 /* ════════════════════════════════════════════════════
@@ -40,10 +40,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(900px 420px at 85% -10%, rgba(56, 189, 248, 0.08), transparent 60%),
-    radial-gradient(700px 380px at -10% 0%, rgba(167, 139, 250, 0.07), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
   font-size: 14px;
@@ -176,8 +173,7 @@ textarea {
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, #7fa8c4, #a396c7);
   flex-shrink: 0;
 }
 
@@ -195,7 +191,6 @@ textarea {
   height: 6px;
   border-radius: 50%;
   background: var(--ok);
-  box-shadow: 0 0 8px var(--ok);
   animation: blink 2s ease-in-out infinite;
   flex-shrink: 0;
 }
@@ -241,9 +236,9 @@ textarea {
 .demo-notice {
   padding: 9px 24px;
   font-size: 12px;
-  background: rgba(251, 191, 36, 0.06);
-  color: #fcd34d;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.18);
+  background: rgba(214, 181, 114, 0.06);
+  color: #d9c58a;
+  border-bottom: 1px solid rgba(214, 181, 114, 0.16);
 }
 
 /* ════════════════════════════════════════════════════
@@ -263,7 +258,7 @@ textarea {
 .banner-name {
   font-size: 15px;
   font-weight: 600;
-  color: #f0f6ff;
+  color: var(--text);
 }
 
 .banner-meta {
@@ -277,14 +272,14 @@ textarea {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.2));
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(127, 168, 196, 0.18), rgba(163, 150, 199, 0.16));
+  border: 1px solid rgba(127, 168, 196, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
   font-size: 14px;
-  color: #bae6fd;
+  color: var(--text);
   font-family: var(--mono);
   flex-shrink: 0;
 }
@@ -359,9 +354,9 @@ textarea {
 }
 
 .tab-btn.active {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--text);
+  background: rgba(127, 168, 196, 0.14);
+  border-color: rgba(127, 168, 196, 0.35);
 }
 
 .tab-badge {
@@ -501,8 +496,8 @@ textarea {
 
 .sev-scan {
   color: var(--accent);
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(127, 168, 196, 0.1);
+  border: 1px solid rgba(127, 168, 196, 0.3);
 }
 
 .sev-info {
@@ -661,7 +656,6 @@ textarea {
 .scan-bar-fill {
   height: 100%;
   border-radius: 999px;
-  box-shadow: 0 0 10px currentColor;
 }
 
 /* ════════════════════════════════════════════════════
@@ -903,8 +897,8 @@ textarea {
 }
 
 #ai-input:focus {
-  border-color: rgba(167, 139, 250, 0.5);
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+  border-color: rgba(163, 150, 199, 0.5);
+  box-shadow: 0 0 0 3px rgba(163, 150, 199, 0.12);
 }
 
 .ai-examples {
@@ -919,14 +913,14 @@ textarea {
   padding: 5px 11px;
   border-radius: 999px;
   cursor: pointer;
-  background: rgba(167, 139, 250, 0.08);
-  border: 1px solid rgba(167, 139, 250, 0.25);
-  color: #c4b5fd;
+  background: rgba(163, 150, 199, 0.08);
+  border: 1px solid rgba(163, 150, 199, 0.22);
+  color: #b9adda;
   transition: background 0.15s;
 }
 
 .example-btn:hover {
-  background: rgba(167, 139, 250, 0.16);
+  background: rgba(163, 150, 199, 0.14);
 }
 
 #run-btn {
@@ -935,20 +929,15 @@ textarea {
   padding: 8px 20px;
   border-radius: 999px;
   cursor: pointer;
-  border: 1px solid rgba(167, 139, 250, 0.45);
+  border: 1px solid rgba(163, 150, 199, 0.4);
   font-weight: 600;
   font-family: var(--sans);
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
 #run-btn.ready {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.35), rgba(56, 189, 248, 0.25));
-  color: #ffffff;
-  box-shadow: 0 0 20px -6px rgba(167, 139, 250, 0.6);
-}
-
-#run-btn.ready:hover {
-  box-shadow: 0 0 26px -4px rgba(167, 139, 250, 0.8);
+  background: linear-gradient(135deg, rgba(163, 150, 199, 0.28), rgba(127, 168, 196, 0.22));
+  color: var(--text);
 }
 
 #run-btn.disabled {
@@ -987,8 +976,8 @@ textarea {
   font-size: 11px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(127, 168, 196, 0.1);
+  border: 1px solid rgba(127, 168, 196, 0.25);
   color: #7dd3fc;
 }
 
@@ -1006,7 +995,7 @@ textarea {
 
 .ai-threat-type {
   font-size: 12px;
-  color: #c4b5fd;
+  color: #b9adda;
   font-weight: 500;
   font-family: var(--mono);
 }
@@ -1165,4 +1154,22 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════ */
+
+.site-footer {
+  margin-top: auto;
+  padding: 18px 24px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+}
+
+.site-footer strong {
+  color: var(--text-2);
+  font-weight: 500;
 }
